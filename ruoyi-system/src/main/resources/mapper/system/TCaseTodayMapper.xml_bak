@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.TCaseTodayMapper">
+    
+    <resultMap type="TCaseToday" id="TCaseTodayResult">
+        <result property="id"    column="id"    />
+        <result property="caseId"    column="case_id"    />
+        <result property="caseDate"    column="case_date"    />
+        <result property="caseTime"    column="case_time"    />
+        <result property="source"    column="source"    />
+        <result property="caseType"    column="case_type"    />
+        <result property="caseLevel"    column="case_level"    />
+        <result property="address"    column="address"    />
+        <result property="lng"    column="lng"    />
+        <result property="lat"    column="lat"    />
+        <result property="caseStatus"    column="case_status"    />
+        <result property="content"    column="content"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDelete"    column="is_delete"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectTCaseTodayVo">
+        select id, case_id, case_date, case_time, source, case_type, case_level, address, lng, lat, case_status, content, remark, is_delete, create_time, update_time from t_case_today
+    </sql>
+
+    <select id="selectTCaseTodayList" parameterType="TCaseToday" resultMap="TCaseTodayResult">
+        <include refid="selectTCaseTodayVo"/>
+        <where>  
+            <if test="caseId != null  and caseId != ''"> and case_id = #{caseId}</if>
+            <if test="caseDate != null "> and case_date = #{caseDate}</if>
+            <if test="caseTime != null "> and case_time = #{caseTime}</if>
+            <if test="source != null  and source != ''"> and source = #{source}</if>
+            <if test="caseType != null  and caseType != ''"> and case_type = #{caseType}</if>
+            <if test="caseLevel != null  and caseLevel != ''"> and case_level = #{caseLevel}</if>
+            <if test="address != null  and address != ''"> and address = #{address}</if>
+            <if test="lng != null  and lng != ''"> and lng = #{lng}</if>
+            <if test="lat != null  and lat != ''"> and lat = #{lat}</if>
+            <if test="caseStatus != null  and caseStatus != ''"> and case_status = #{caseStatus}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="remark != null  and remark != ''"> and remark = #{remark}</if>
+            <if test="isDelete != null "> and is_delete = #{isDelete}</if>
+        </where>
+    </select>
+    
+    <select id="selectTCaseTodayById" parameterType="Long" resultMap="TCaseTodayResult">
+        <include refid="selectTCaseTodayVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTCaseToday" parameterType="TCaseToday" useGeneratedKeys="true" keyProperty="id">
+        insert into t_case_today
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="caseId != null">case_id,</if>
+            <if test="caseDate != null">case_date,</if>
+            <if test="caseTime != null">case_time,</if>
+            <if test="source != null">source,</if>
+            <if test="caseType != null">case_type,</if>
+            <if test="caseLevel != null">case_level,</if>
+            <if test="address != null">address,</if>
+            <if test="lng != null">lng,</if>
+            <if test="lat != null">lat,</if>
+            <if test="caseStatus != null">case_status,</if>
+            <if test="content != null">content,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDelete != null">is_delete,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="caseId != null">#{caseId},</if>
+            <if test="caseDate != null">#{caseDate},</if>
+            <if test="caseTime != null">#{caseTime},</if>
+            <if test="source != null">#{source},</if>
+            <if test="caseType != null">#{caseType},</if>
+            <if test="caseLevel != null">#{caseLevel},</if>
+            <if test="address != null">#{address},</if>
+            <if test="lng != null">#{lng},</if>
+            <if test="lat != null">#{lat},</if>
+            <if test="caseStatus != null">#{caseStatus},</if>
+            <if test="content != null">#{content},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDelete != null">#{isDelete},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTCaseToday" parameterType="TCaseToday">
+        update t_case_today
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseId != null">case_id = #{caseId},</if>
+            <if test="caseDate != null">case_date = #{caseDate},</if>
+            <if test="caseTime != null">case_time = #{caseTime},</if>
+            <if test="source != null">source = #{source},</if>
+            <if test="caseType != null">case_type = #{caseType},</if>
+            <if test="caseLevel != null">case_level = #{caseLevel},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="lng != null">lng = #{lng},</if>
+            <if test="lat != null">lat = #{lat},</if>
+            <if test="caseStatus != null">case_status = #{caseStatus},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDelete != null">is_delete = #{isDelete},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTCaseTodayById" parameterType="Long">
+        delete from t_case_today where id = #{id}
+    </delete>
+
+    <delete id="deleteTCaseTodayByIds" parameterType="String">
+        delete from t_case_today where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

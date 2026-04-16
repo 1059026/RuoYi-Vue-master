@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.TScoreItemMapper">
+
+    <resultMap type="TScoreItem" id="TScoreItemResult">
+        <result property="id" column="id"/>
+        <result property="scoreId" column="score_id"/>
+        <result property="eventId" column="event_id"/>
+        <result property="ruleId" column="rule_id"/>
+        <result property="score" column="score"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectTScoreItemVo">
+        select id, score_id, event_id, rule_id, score, create_time from t_score_item
+    </sql>
+
+    <select id="selectTScoreItemList" parameterType="TScoreItem" resultMap="TScoreItemResult">
+        <include refid="selectTScoreItemVo"/>
+        <where>
+            <if test="scoreId != null"> and score_id = #{scoreId}</if>
+            <if test="eventId != null and eventId != ''"> and event_id = #{eventId}</if>
+            <if test="ruleId != null"> and rule_id = #{ruleId}</if>
+        </where>
+        order by id
+    </select>
+
+    <select id="selectTScoreItemById" parameterType="Long" resultMap="TScoreItemResult">
+        <include refid="selectTScoreItemVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTScoreItem" parameterType="TScoreItem" useGeneratedKeys="true" keyProperty="id">
+        insert into t_score_item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="scoreId != null">score_id,</if>
+            <if test="eventId != null and eventId != ''">event_id,</if>
+            <if test="ruleId != null">rule_id,</if>
+            <if test="score != null">score,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="scoreId != null">#{scoreId},</if>
+            <if test="eventId != null and eventId != ''">#{eventId},</if>
+            <if test="ruleId != null">#{ruleId},</if>
+            <if test="score != null">#{score},</if>
+        </trim>
+    </insert>
+
+    <insert id="insertTScoreItemBatch" parameterType="List">
+        insert into t_score_item (score_id, event_id, rule_id, score) values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.scoreId}, #{item.eventId}, #{item.ruleId}, #{item.score})
+        </foreach>
+    </insert>
+
+    <update id="updateTScoreItem" parameterType="TScoreItem">
+        update t_score_item
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="scoreId != null">score_id = #{scoreId},</if>
+            <if test="eventId != null">event_id = #{eventId},</if>
+            <if test="ruleId != null">rule_id = #{ruleId},</if>
+            <if test="score != null">score = #{score},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTScoreItemById" parameterType="Long">
+        delete from t_score_item where id = #{id}
+    </delete>
+
+    <delete id="deleteTScoreItemByIds" parameterType="String">
+        delete from t_score_item where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

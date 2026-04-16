@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.overflow.OfWorkflowMapper">
+    
+    <resultMap type="OfWorkflow" id="OfWorkflowResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="graphData"    column="graph_data"    />
+        <result property="workflowType"    column="workflow_type"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectOfWorkflowVo">
+        select id, name, description, graph_data, workflow_type, create_by, create_time, update_by, update_time, remark from of_workflow
+    </sql>
+
+    <select id="selectOfWorkflowList" parameterType="OfWorkflow" resultMap="OfWorkflowResult">
+        <include refid="selectOfWorkflowVo"/>
+        <where>
+            <if test="name != null  and name != ''">
+                AND name like concat('%', #{name}, '%')
+            </if>
+            <if test="workflowType != null  and workflowType != ''">
+                AND workflow_type = #{workflowType}
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectOfWorkflowById" parameterType="Long" resultMap="OfWorkflowResult">
+        <include refid="selectOfWorkflowVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectOfWorkflowByType" parameterType="String" resultMap="OfWorkflowResult">
+        <include refid="selectOfWorkflowVo"/>
+        where workflow_type = #{workflowType} limit 1
+    </select>
+        
+    <insert id="insertOfWorkflow" parameterType="OfWorkflow" useGeneratedKeys="true" keyProperty="id">
+        insert into of_workflow
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">
+                name,
+            </if>
+            <if test="description != null">
+                description,
+            </if>
+            <if test="graphData != null">
+                graph_data,
+            </if>
+            <if test="workflowType != null">
+                workflow_type,
+            </if>
+            <if test="createBy != null">
+                create_by,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="updateBy != null">
+                update_by,
+            </if>
+            <if test="updateTime != null">
+                update_time,
+            </if>
+            <if test="remark != null">
+                remark,
+            </if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">
+                #{name},
+            </if>
+            <if test="description != null">
+                #{description},
+            </if>
+            <if test="graphData != null">
+                #{graphData},
+            </if>
+            <if test="workflowType != null">
+                #{workflowType},
+            </if>
+            <if test="createBy != null">
+                #{createBy},
+            </if>
+            <if test="createTime != null">
+                #{createTime},
+            </if>
+            <if test="updateBy != null">
+                #{updateBy},
+            </if>
+            <if test="updateTime != null">
+                #{updateTime},
+            </if>
+            <if test="remark != null">
+                #{remark},
+            </if>
+         </trim>
+    </insert>
+
+    <update id="updateOfWorkflow" parameterType="OfWorkflow">
+        update of_workflow
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="graphData != null">
+                graph_data = #{graphData},
+            </if>
+            <if test="workflowType != null">
+                workflow_type = #{workflowType},
+            </if>
+            <if test="updateBy != null">
+                update_by = #{updateBy},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+            <if test="remark != null">
+                remark = #{remark},
+            </if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOfWorkflowById" parameterType="Long">
+        delete from of_workflow where id = #{id}
+    </delete>
+
+    <delete id="deleteOfWorkflowByIds" parameterType="String">
+        delete from of_workflow where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

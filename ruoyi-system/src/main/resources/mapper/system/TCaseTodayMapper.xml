@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.TCaseTodayMapper">
+    
+    <resultMap type="TCaseToday" id="TCaseTodayResult">
+        <result property="id"    column="id"    />
+        <result property="caseCode"    column="case_code"    />
+        <result property="caseType"    column="case_type"    />
+        <result property="caseStatus"    column="case_status"    />
+        <result property="caseLevel"    column="case_level"    />
+        <result property="caseSource"    column="case_source"    />
+        <result property="caseTime"    column="case_time"    />
+        <result property="caseLocation"    column="case_location"    />
+        <result property="caseDetail"    column="case_detail"    />
+        <result property="feedbackDetail"    column="feedback_detail"    />
+        <result property="deptCode"    column="dept_code"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="areaCode"    column="area_code"    />
+        <result property="areaName"    column="area_name"    />
+        <result property="reporterName"    column="reporter_name"    />
+        <result property="reporterIdcard"    column="reporter_idcard"    />
+        <result property="reporterPhone"    column="reporter_phone"    />
+        <result property="receiveTime"    column="receive_time"    />
+        <result property="receiveOfficerName"    column="receive_officer_name"    />
+        <result property="receiveOfficerCode"    column="receive_officer_code"    />
+        <result property="receiveDeptCode"    column="receive_dept_code"    />
+        <result property="receiveDeptName"    column="receive_dept_name"    />
+        <result property="handleTime"    column="handle_time"    />
+        <result property="handleOfficerName"    column="handle_officer_name"    />
+        <result property="handleOfficerCode"    column="handle_officer_code"    />
+        <result property="handleDeptCode"    column="handle_dept_code"    />
+        <result property="handleDeptName"    column="handle_dept_name"    />
+        <result property="lng"    column="lng"    />
+        <result property="lat"    column="lat"    />
+        <result property="flagInvalid"    column="flag_invalid"    />
+        <result property="flagTracked"    column="flag_tracked"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="etlTime"    column="etl_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="ext01"    column="ext01"    />
+        <result property="ext02"    column="ext02"    />
+        <result property="ext03"    column="ext03"    />
+        <result property="ext04"    column="ext04"    />
+        <result property="ext05"    column="ext05"    />
+        <result property="flagDel"    column="flag_del"    />
+        <result property="showBigscreen"    column="show_bigscreen"    />
+        <result property="finishPublish"    column="finish_publish"    />
+    </resultMap>
+
+    <sql id="selectTCaseTodayVo">
+        select id, case_code, case_type, case_status, case_level, case_source, case_time, case_location, case_detail, feedback_detail, dept_code, dept_name, area_code, area_name, reporter_name, reporter_idcard, reporter_phone, receive_time, receive_officer_name, receive_officer_code, receive_dept_code, receive_dept_name, handle_time, handle_officer_name, handle_officer_code, handle_dept_code, handle_dept_name, lng, lat, flag_invalid, flag_tracked, update_time, etl_time, remark, ext01, ext02, ext03, ext04, ext05, flag_del, show_bigscreen, finish_publish from t_case_today
+    </sql>
+
+    <select id="selectTCaseTodayList" parameterType="TCaseToday" resultMap="TCaseTodayResult">
+        <include refid="selectTCaseTodayVo"/>
+        <where>  
+            <if test="caseCode != null  and caseCode != ''"> and case_code = #{caseCode}</if>
+            <if test="caseType != null  and caseType != ''"> and case_type = #{caseType}</if>
+            <if test="caseStatus != null  and caseStatus != ''"> and case_status = #{caseStatus}</if>
+            <if test="caseLevel != null  and caseLevel != ''"> and case_level = #{caseLevel}</if>
+            <if test="caseSource != null  and caseSource != ''"> and case_source = #{caseSource}</if>
+            <if test="caseTime != null "> and case_time = #{caseTime}</if>
+            <if test="caseLocation != null  and caseLocation != ''"> and case_location = #{caseLocation}</if>
+            <if test="caseDetail != null  and caseDetail != ''"> and case_detail = #{caseDetail}</if>
+            <if test="feedbackDetail != null  and feedbackDetail != ''"> and feedback_detail = #{feedbackDetail}</if>
+            <if test="deptCode != null  and deptCode != ''"> and dept_code = #{deptCode}</if>
+            <if test="deptName != null  and deptName != ''"> and dept_name like concat('%', #{deptName}, '%')</if>
+            <if test="areaCode != null  and areaCode != ''"> and area_code = #{areaCode}</if>
+            <if test="areaName != null  and areaName != ''"> and area_name like concat('%', #{areaName}, '%')</if>
+            <if test="reporterName != null  and reporterName != ''"> and reporter_name like concat('%', #{reporterName}, '%')</if>
+            <if test="reporterIdcard != null  and reporterIdcard != ''"> and reporter_idcard = #{reporterIdcard}</if>
+            <if test="reporterPhone != null  and reporterPhone != ''"> and reporter_phone = #{reporterPhone}</if>
+            <if test="receiveTime != null "> and receive_time = #{receiveTime}</if>
+            <if test="receiveOfficerName != null  and receiveOfficerName != ''"> and receive_officer_name like concat('%', #{receiveOfficerName}, '%')</if>
+            <if test="receiveOfficerCode != null  and receiveOfficerCode != ''"> and receive_officer_code = #{receiveOfficerCode}</if>
+            <if test="receiveDeptCode != null  and receiveDeptCode != ''"> and receive_dept_code = #{receiveDeptCode}</if>
+            <if test="receiveDeptName != null  and receiveDeptName != ''"> and receive_dept_name like concat('%', #{receiveDeptName}, '%')</if>
+            <if test="handleTime != null "> and handle_time = #{handleTime}</if>
+            <if test="handleOfficerName != null  and handleOfficerName != ''"> and handle_officer_name like concat('%', #{handleOfficerName}, '%')</if>
+            <if test="handleOfficerCode != null  and handleOfficerCode != ''"> and handle_officer_code = #{handleOfficerCode}</if>
+            <if test="handleDeptCode != null  and handleDeptCode != ''"> and handle_dept_code = #{handleDeptCode}</if>
+            <if test="handleDeptName != null  and handleDeptName != ''"> and handle_dept_name like concat('%', #{handleDeptName}, '%')</if>
+            <if test="lng != null  and lng != ''"> and lng = #{lng}</if>
+            <if test="lat != null  and lat != ''"> and lat = #{lat}</if>
+            <if test="flagInvalid != null "> and flag_invalid = #{flagInvalid}</if>
+            <if test="flagTracked != null "> and flag_tracked = #{flagTracked}</if>
+            <if test="etlTime != null "> and etl_time = #{etlTime}</if>
+            <if test="ext01 != null  and ext01 != ''"> and ext01 = #{ext01}</if>
+            <if test="ext02 != null  and ext02 != ''"> and ext02 = #{ext02}</if>
+            <if test="ext03 != null  and ext03 != ''"> and ext03 = #{ext03}</if>
+            <if test="ext04 != null  and ext04 != ''"> and ext04 = #{ext04}</if>
+            <if test="ext05 != null  and ext05 != ''"> and ext05 = #{ext05}</if>
+            <if test="flagDel != null "> and flag_del = #{flagDel}</if>
+        </where>
+    </select>
+    
+    <select id="selectTCaseTodayById" parameterType="Long" resultMap="TCaseTodayResult">
+        <include refid="selectTCaseTodayVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTCaseToday" parameterType="TCaseToday">
+        insert into t_case_today
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="caseCode != null and caseCode != ''">case_code,</if>
+            <if test="caseType != null">case_type,</if>
+            <if test="caseStatus != null">case_status,</if>
+            <if test="caseLevel != null">case_level,</if>
+            <if test="caseSource != null">case_source,</if>
+            <if test="caseTime != null">case_time,</if>
+            <if test="caseLocation != null">case_location,</if>
+            <if test="caseDetail != null">case_detail,</if>
+            <if test="feedbackDetail != null">feedback_detail,</if>
+            <if test="deptCode != null">dept_code,</if>
+            <if test="deptName != null">dept_name,</if>
+            <if test="areaCode != null">area_code,</if>
+            <if test="areaName != null">area_name,</if>
+            <if test="reporterName != null">reporter_name,</if>
+            <if test="reporterIdcard != null">reporter_idcard,</if>
+            <if test="reporterPhone != null">reporter_phone,</if>
+            <if test="receiveTime != null">receive_time,</if>
+            <if test="receiveOfficerName != null">receive_officer_name,</if>
+            <if test="receiveOfficerCode != null">receive_officer_code,</if>
+            <if test="receiveDeptCode != null">receive_dept_code,</if>
+            <if test="receiveDeptName != null">receive_dept_name,</if>
+            <if test="handleTime != null">handle_time,</if>
+            <if test="handleOfficerName != null">handle_officer_name,</if>
+            <if test="handleOfficerCode != null">handle_officer_code,</if>
+            <if test="handleDeptCode != null">handle_dept_code,</if>
+            <if test="handleDeptName != null">handle_dept_name,</if>
+            <if test="lng != null">lng,</if>
+            <if test="lat != null">lat,</if>
+            <if test="flagInvalid != null">flag_invalid,</if>
+            <if test="flagTracked != null">flag_tracked,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="etlTime != null">etl_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="ext01 != null">ext01,</if>
+            <if test="ext02 != null">ext02,</if>
+            <if test="ext03 != null">ext03,</if>
+            <if test="ext04 != null">ext04,</if>
+            <if test="ext05 != null">ext05,</if>
+            <if test="flagDel != null">flag_del,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="caseCode != null and caseCode != ''">#{caseCode},</if>
+            <if test="caseType != null">#{caseType},</if>
+            <if test="caseStatus != null">#{caseStatus},</if>
+            <if test="caseLevel != null">#{caseLevel},</if>
+            <if test="caseSource != null">#{caseSource},</if>
+            <if test="caseTime != null">#{caseTime},</if>
+            <if test="caseLocation != null">#{caseLocation},</if>
+            <if test="caseDetail != null">#{caseDetail},</if>
+            <if test="feedbackDetail != null">#{feedbackDetail},</if>
+            <if test="deptCode != null">#{deptCode},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="areaCode != null">#{areaCode},</if>
+            <if test="areaName != null">#{areaName},</if>
+            <if test="reporterName != null">#{reporterName},</if>
+            <if test="reporterIdcard != null">#{reporterIdcard},</if>
+            <if test="reporterPhone != null">#{reporterPhone},</if>
+            <if test="receiveTime != null">#{receiveTime},</if>
+            <if test="receiveOfficerName != null">#{receiveOfficerName},</if>
+            <if test="receiveOfficerCode != null">#{receiveOfficerCode},</if>
+            <if test="receiveDeptCode != null">#{receiveDeptCode},</if>
+            <if test="receiveDeptName != null">#{receiveDeptName},</if>
+            <if test="handleTime != null">#{handleTime},</if>
+            <if test="handleOfficerName != null">#{handleOfficerName},</if>
+            <if test="handleOfficerCode != null">#{handleOfficerCode},</if>
+            <if test="handleDeptCode != null">#{handleDeptCode},</if>
+            <if test="handleDeptName != null">#{handleDeptName},</if>
+            <if test="lng != null">#{lng},</if>
+            <if test="lat != null">#{lat},</if>
+            <if test="flagInvalid != null">#{flagInvalid},</if>
+            <if test="flagTracked != null">#{flagTracked},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="etlTime != null">#{etlTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="ext01 != null">#{ext01},</if>
+            <if test="ext02 != null">#{ext02},</if>
+            <if test="ext03 != null">#{ext03},</if>
+            <if test="ext04 != null">#{ext04},</if>
+            <if test="ext05 != null">#{ext05},</if>
+            <if test="flagDel != null">#{flagDel},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTCaseToday" parameterType="TCaseToday">
+        update t_case_today
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseCode != null">case_code = #{caseCode},</if>
+            <if test="caseType != null">case_type = #{caseType},</if>
+            <if test="caseStatus != null">case_status = #{caseStatus},</if>
+            <if test="caseLevel != null">case_level = #{caseLevel},</if>
+            <if test="caseSource != null">case_source = #{caseSource},</if>
+            <if test="caseTime != null">case_time = #{caseTime},</if>
+            <if test="caseLocation != null">case_location = #{caseLocation},</if>
+            <if test="caseDetail != null">case_detail = #{caseDetail},</if>
+            <if test="feedbackDetail != null">feedback_detail = #{feedbackDetail},</if>
+            <if test="deptCode != null">dept_code = #{deptCode},</if>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="areaCode != null">area_code = #{areaCode},</if>
+            <if test="areaName != null">area_name = #{areaName},</if>
+            <if test="reporterName != null">reporter_name = #{reporterName},</if>
+            <if test="reporterIdcard != null">reporter_idcard = #{reporterIdcard},</if>
+            <if test="reporterPhone != null">reporter_phone = #{reporterPhone},</if>
+            <if test="receiveTime != null">receive_time = #{receiveTime},</if>
+            <if test="receiveOfficerName != null">receive_officer_name = #{receiveOfficerName},</if>
+            <if test="receiveOfficerCode != null">receive_officer_code = #{receiveOfficerCode},</if>
+            <if test="receiveDeptCode != null">receive_dept_code = #{receiveDeptCode},</if>
+            <if test="receiveDeptName != null">receive_dept_name = #{receiveDeptName},</if>
+            <if test="handleTime != null">handle_time = #{handleTime},</if>
+            <if test="handleOfficerName != null">handle_officer_name = #{handleOfficerName},</if>
+            <if test="handleOfficerCode != null">handle_officer_code = #{handleOfficerCode},</if>
+            <if test="handleDeptCode != null">handle_dept_code = #{handleDeptCode},</if>
+            <if test="handleDeptName != null">handle_dept_name = #{handleDeptName},</if>
+            <if test="lng != null">lng = #{lng},</if>
+            <if test="lat != null">lat = #{lat},</if>
+            <if test="flagInvalid != null">flag_invalid = #{flagInvalid},</if>
+            <if test="flagTracked != null">flag_tracked = #{flagTracked},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="etlTime != null">etl_time = #{etlTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="ext01 != null">ext01 = #{ext01},</if>
+            <if test="ext02 != null">ext02 = #{ext02},</if>
+            <if test="ext03 != null">ext03 = #{ext03},</if>
+            <if test="ext04 != null">ext04 = #{ext04},</if>
+            <if test="ext05 != null">ext05 = #{ext05},</if>
+            <if test="flagDel != null">flag_del = #{flagDel},</if>
+            <if test="showBigscreen != null">show_bigscreen = #{showBigscreen},</if>
+            <if test="finishPublish != null">finish_publish = #{finishPublish},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTCaseTodayById" parameterType="Long">
+        delete from t_case_today where id = #{id}
+    </delete>
+
+    <delete id="deleteTCaseTodayByIds" parameterType="String">
+        delete from t_case_today where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.TConfigurationMapper">
+
+    <resultMap type="TConfiguration" id="TConfigurationResult">
+        <result property="id" column="id"/>
+        <result property="configCode" column="config_code"/>
+        <result property="adaptedCase" column="adapted_case"/>
+        <result property="configName" column="config_name"/>
+        <result property="deptCodes" column="dept_codes"/>
+        <result property="deptNames" column="dept_names"/>
+        <result property="thingsTypes" column="things_types"/>
+        <result property="thingsTypeNames" column="things_type_names"/>
+        <result property="emergencySuggestion" column="emergency_suggestion"/>
+        <result property="sort" column="sort"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="flagDel" column="flag_del"/>
+    </resultMap>
+
+    <sql id="selectTConfigurationVo">
+        select id, config_code, adapted_case, config_name, dept_codes, dept_names, things_types, things_type_names, emergency_suggestion, sort, remark, create_time, update_time, flag_del from t_configuration
+    </sql>
+
+    <select id="selectTConfigurationList" parameterType="TConfiguration" resultMap="TConfigurationResult">
+        <include refid="selectTConfigurationVo"/>
+        <where>
+            <if test="configCode != null and configCode != ''"> and config_code = #{configCode}</if>
+            <if test="adaptedCase != null and adaptedCase != ''"> and adapted_case = #{adaptedCase}</if>
+            <if test="configName != null and configName != ''"> and config_name like concat('%', #{configName}, '%')</if>
+            <if test="deptCodes != null and deptCodes != ''"> and dept_codes = #{deptCodes}</if>
+            <if test="deptNames != null and deptNames != ''"> and dept_names like concat('%', #{deptNames}, '%')</if>
+            <if test="thingsTypes != null and thingsTypes != ''"> and things_types = #{thingsTypes}</if>
+            <if test="thingsTypeNames != null and thingsTypeNames != ''"> and things_type_names like concat('%', #{thingsTypeNames}, '%')</if>
+            <if test="flagDel != null "> and flag_del = #{flagDel}</if>
+        </where>
+    </select>
+
+    <select id="selectTConfigurationById" parameterType="Long" resultMap="TConfigurationResult">
+        <include refid="selectTConfigurationVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTConfiguration" parameterType="TConfiguration">
+        insert into t_configuration
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="configCode != null and configCode != ''">config_code,</if>
+            <if test="adaptedCase != null">adapted_case,</if>
+            <if test="configName != null">config_name,</if>
+            <if test="deptCodes != null">dept_codes,</if>
+            <if test="deptNames != null">dept_names,</if>
+            <if test="thingsTypes != null">things_types,</if>
+            <if test="thingsTypeNames != null">things_type_names,</if>
+            <if test="emergencySuggestion != null">emergency_suggestion,</if>
+            <if test="sort != null">sort,</if>
+            <if test="remark != null">remark,</if>
+            <if test="flagDel != null">flag_del,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="configCode != null and configCode != ''">#{configCode},</if>
+            <if test="adaptedCase != null">#{adaptedCase},</if>
+            <if test="configName != null">#{configName},</if>
+            <if test="deptCodes != null">#{deptCodes},</if>
+            <if test="deptNames != null">#{deptNames},</if>
+            <if test="thingsTypes != null">#{thingsTypes},</if>
+            <if test="thingsTypeNames != null">#{thingsTypeNames},</if>
+            <if test="emergencySuggestion != null">#{emergencySuggestion},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="flagDel != null">#{flagDel},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTConfiguration" parameterType="TConfiguration">
+        update t_configuration
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="configCode != null">config_code = #{configCode},</if>
+            <if test="adaptedCase != null">adapted_case = #{adaptedCase},</if>
+            <if test="configName != null">config_name = #{configName},</if>
+            <if test="deptCodes != null">dept_codes = #{deptCodes},</if>
+            <if test="deptNames != null">dept_names = #{deptNames},</if>
+            <if test="thingsTypes != null">things_types = #{thingsTypes},</if>
+            <if test="thingsTypeNames != null">things_type_names = #{thingsTypeNames},</if>
+            <if test="emergencySuggestion != null">emergency_suggestion = #{emergencySuggestion},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="flagDel != null">flag_del = #{flagDel},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTConfigurationById" parameterType="Long">
+        delete from t_configuration where id = #{id}
+    </delete>
+
+    <delete id="deleteTConfigurationByIds" parameterType="String">
+        delete from t_configuration where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

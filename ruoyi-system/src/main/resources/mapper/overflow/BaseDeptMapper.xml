@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.overflow.BaseDeptMapper">
+    
+    <resultMap type="BaseDept" id="BaseDeptResult">
+        <result property="id"    column="id"    />
+        <result property="deptCode"    column="dept_code"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="deptType"    column="dept_type"    />
+        <result property="areaCode"    column="area_code"    />
+        <result property="areName"    column="are-name"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="parentCode"    column="parent_code"    />
+        <result property="sort"    column="sort"    />
+        <result property="lng"    column="lng"    />
+        <result property="lat"    column="lat"    />
+        <result property="remark"    column="remark"    />
+        <result property="flagDisabled"    column="flag_disabled"    />
+        <result property="flagDel"    column="flag_del"    />
+    </resultMap>
+
+    <sql id="selectBaseDeptVo">
+        select id, dept_code, dept_name, dept_type, area_code, `are-name`, parent_id, parent_code, sort, lng, lat, remark, flag_disabled, flag_del from t_base_dept
+    </sql>
+
+    <select id="selectBaseDeptList" parameterType="BaseDept" resultMap="BaseDeptResult">
+        <include refid="selectBaseDeptVo"/>
+        <where>  
+            <if test="deptCode != null  and deptCode != ''"> and dept_code = #{deptCode}</if>
+            <if test="deptName != null  and deptName != ''"> and dept_name like concat('%', #{deptName}, '%')</if>
+            <if test="deptType != null  and deptType != ''"> and dept_type = #{deptType}</if>
+            <if test="areaCode != null  and areaCode != ''"> and area_code = #{areaCode}</if>
+            <if test="areName != null  and areName != ''"> and `are-name` like concat('%', #{areName}, '%')</if>
+            <if test="parentId != null "> and parent_id = #{parentId}</if>
+            <if test="parentCode != null  and parentCode != ''"> and parent_code = #{parentCode}</if>
+            <if test="sort != null "> and sort = #{sort}</if>
+            <if test="flagDisabled != null "> and flag_disabled = #{flagDisabled}</if>
+            <if test="flagDel != null "> and flag_del = #{flagDel}</if>
+        </where>
+    </select>
+    
+    <select id="selectBaseDeptById" parameterType="Long" resultMap="BaseDeptResult">
+        <include refid="selectBaseDeptVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertBaseDept" parameterType="BaseDept" useGeneratedKeys="true" keyProperty="id">
+        insert into t_base_dept
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="deptCode != null and deptCode != ''">dept_code,</if>
+            <if test="deptName != null and deptName != ''">dept_name,</if>
+            <if test="deptType != null">dept_type,</if>
+            <if test="areaCode != null">area_code,</if>
+            <if test="areName != null">`are-name`,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="parentCode != null">parent_code,</if>
+            <if test="sort != null">sort,</if>
+            <if test="lng != null">lng,</if>
+            <if test="lat != null">lat,</if>
+            <if test="remark != null">remark,</if>
+            <if test="flagDisabled != null">flag_disabled,</if>
+            <if test="flagDel != null">flag_del,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="deptCode != null and deptCode != ''">#{deptCode},</if>
+            <if test="deptName != null and deptName != ''">#{deptName},</if>
+            <if test="deptType != null">#{deptType},</if>
+            <if test="areaCode != null">#{areaCode},</if>
+            <if test="areName != null">#{areName},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="parentCode != null">#{parentCode},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="lng != null">#{lng},</if>
+            <if test="lat != null">#{lat},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="flagDisabled != null">#{flagDisabled},</if>
+            <if test="flagDel != null">#{flagDel},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseDept" parameterType="BaseDept">
+        update t_base_dept
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="deptCode != null and deptCode != ''">dept_code = #{deptCode},</if>
+            <if test="deptName != null and deptName != ''">dept_name = #{deptName},</if>
+            <if test="deptType != null">dept_type = #{deptType},</if>
+            <if test="areaCode != null">area_code = #{areaCode},</if>
+            <if test="areName != null">`are-name` = #{areName},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="parentCode != null">parent_code = #{parentCode},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="lng != null">lng = #{lng},</if>
+            <if test="lat != null">lat = #{lat},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="flagDisabled != null">flag_disabled = #{flagDisabled},</if>
+            <if test="flagDel != null">flag_del = #{flagDel},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBaseDeptById" parameterType="Long">
+        delete from t_base_dept where id = #{id}
+    </delete>
+
+    <delete id="deleteBaseDeptByIds" parameterType="String">
+        delete from t_base_dept where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

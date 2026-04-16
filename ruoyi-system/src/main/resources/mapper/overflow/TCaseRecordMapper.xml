@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.overflow.TCaseRecordMapper">
+    
+    <resultMap type="TCaseRecord" id="TCaseRecordResult">
+        <result property="id"    column="id"    />
+        <result property="caseId"    column="case_id"    />
+        <result property="handleTime"    column="handle_time"    />
+        <result property="handleContent"    column="handle_content"    />
+        <result property="operator"    column="operator"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="durationSeconds" column="duration_seconds" />
+    </resultMap>
+
+    <sql id="selectTCaseRecordVo">
+        select id, case_id, handle_time, handle_content, operator, create_time from t_case_record
+    </sql>
+
+    <select id="selectTCaseRecordList" parameterType="TCaseRecord" resultMap="TCaseRecordResult">
+        <include refid="selectTCaseRecordVo"/>
+        <where>  
+            <if test="caseId != null "> and case_id = #{caseId}</if>
+            <if test="handleTime != null "> and handle_time = #{handleTime}</if>
+            <if test="handleContent != null  and handleContent != ''"> and handle_content like concat('%', #{handleContent}, '%')</if>
+            <if test="operator != null  and operator != ''"> and operator = #{operator}</if>
+        </where>
+    </select>
+    
+    <select id="selectTCaseRecordById" parameterType="Long" resultMap="TCaseRecordResult">
+        <include refid="selectTCaseRecordVo"/>
+        where id = #{id}
+    </select>
+    
+    <select id="selectTimelineByCaseId" parameterType="Integer" resultMap="TCaseRecordResult">
+        SELECT 
+            id, case_id, handle_time, handle_content, operator, create_time,
+            TIMESTAMPDIFF(
+                SECOND, 
+                LAG(handle_time) OVER (PARTITION BY case_id ORDER BY handle_time ASC), 
+                handle_time
+            ) as duration_seconds 
+        FROM t_case_record 
+        WHERE case_id = #{caseId} 
+        ORDER BY handle_time ASC
+    </select>
+        
+    <insert id="insertTCaseRecord" parameterType="TCaseRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into t_case_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="caseId != null">case_id,</if>
+            <if test="handleTime != null">handle_time,</if>
+            <if test="handleContent != null and handleContent != ''">handle_content,</if>
+            <if test="operator != null">operator,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="caseId != null">#{caseId},</if>
+            <if test="handleTime != null">#{handleTime},</if>
+            <if test="handleContent != null and handleContent != ''">#{handleContent},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTCaseRecord" parameterType="TCaseRecord">
+        update t_case_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="caseId != null">case_id = #{caseId},</if>
+            <if test="handleTime != null">handle_time = #{handleTime},</if>
+            <if test="handleContent != null and handleContent != ''">handle_content = #{handleContent},</if>
+            <if test="operator != null">operator = #{operator},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTCaseRecordById" parameterType="Long">
+        delete from t_case_record where id = #{id}
+    </delete>
+
+    <delete id="deleteTCaseRecordByIds" parameterType="String">
+        delete from t_case_record where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.TScoreMainMapper">
+
+    <resultMap type="TScoreMain" id="TScoreMainResult">
+        <result property="id" column="id"/>
+        <result property="eventId" column="event_id"/>
+        <result property="configCode" column="config_code"/>
+        <result property="totalScore" column="total_score"/>
+        <result property="scoreUser" column="score_user"/>
+        <result property="scoreRemark" column="score_remark"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectTScoreMainVo">
+        select id, event_id, config_code, total_score, score_user, score_remark, create_time from t_score_main
+    </sql>
+
+    <select id="selectTScoreMainList" parameterType="TScoreMain" resultMap="TScoreMainResult">
+        <include refid="selectTScoreMainVo"/>
+        <where>
+            <if test="eventId != null and eventId != ''"> and event_id = #{eventId}</if>
+            <if test="configCode != null and configCode != ''"> and config_code = #{configCode}</if>
+            <if test="scoreUser != null and scoreUser != ''"> and score_user = #{scoreUser}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectTScoreMainById" parameterType="Long" resultMap="TScoreMainResult">
+        <include refid="selectTScoreMainVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectTScoreMainByEventId" parameterType="String" resultMap="TScoreMainResult">
+        <include refid="selectTScoreMainVo"/>
+        where event_id = #{eventId}
+    </select>
+
+    <insert id="insertTScoreMain" parameterType="TScoreMain" useGeneratedKeys="true" keyProperty="id">
+        insert into t_score_main
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="eventId != null and eventId != ''">event_id,</if>
+            <if test="configCode != null and configCode != ''">config_code,</if>
+            <if test="totalScore != null">total_score,</if>
+            <if test="scoreUser != null and scoreUser != ''">score_user,</if>
+            <if test="scoreRemark != null">score_remark,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="eventId != null and eventId != ''">#{eventId},</if>
+            <if test="configCode != null and configCode != ''">#{configCode},</if>
+            <if test="totalScore != null">#{totalScore},</if>
+            <if test="scoreUser != null and scoreUser != ''">#{scoreUser},</if>
+            <if test="scoreRemark != null">#{scoreRemark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTScoreMain" parameterType="TScoreMain">
+        update t_score_main
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="eventId != null">event_id = #{eventId},</if>
+            <if test="configCode != null">config_code = #{configCode},</if>
+            <if test="totalScore != null">total_score = #{totalScore},</if>
+            <if test="scoreUser != null">score_user = #{scoreUser},</if>
+            <if test="scoreRemark != null">score_remark = #{scoreRemark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTScoreMainById" parameterType="Long">
+        delete from t_score_main where id = #{id}
+    </delete>
+
+    <delete id="deleteTScoreMainByIds" parameterType="String">
+        delete from t_score_main where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

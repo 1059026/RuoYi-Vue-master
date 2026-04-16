@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.TScoreRuleMapper">
+
+    <resultMap type="TScoreRule" id="TScoreRuleResult">
+        <result property="id" column="id"/>
+        <result property="configCode" column="config_code"/>
+        <result property="ruleName" column="rule_name"/>
+        <result property="ruleDesc" column="rule_desc"/>
+        <result property="defaultScore" column="default_score"/>
+        <result property="sortNum" column="sort_num"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectTScoreRuleVo">
+        select id, config_code, rule_name, rule_desc, default_score, sort_num, create_time, update_time from t_score_rule
+    </sql>
+
+    <select id="selectTScoreRuleList" parameterType="TScoreRule" resultMap="TScoreRuleResult">
+        <include refid="selectTScoreRuleVo"/>
+        <where>
+            <if test="configCode != null and configCode != ''"> and config_code = #{configCode}</if>
+            <if test="ruleName != null and ruleName != ''"> and rule_name like concat('%', #{ruleName}, '%')</if>
+        </where>
+        order by config_code, sort_num
+    </select>
+
+    <select id="selectTScoreRuleById" parameterType="Long" resultMap="TScoreRuleResult">
+        <include refid="selectTScoreRuleVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectTScoreRuleByConfigCodes" resultMap="TScoreRuleResult">
+        <include refid="selectTScoreRuleVo"/>
+        where config_code in
+        <foreach item="configCode" collection="list" open="(" separator="," close=")">
+            #{configCode}
+        </foreach>
+        order by config_code, sort_num
+    </select>
+
+    <insert id="insertTScoreRule" parameterType="TScoreRule">
+        insert into t_score_rule (config_code, rule_name, rule_desc, sort_num, default_score)
+        values (#{configCode}, #{ruleName}, #{ruleDesc}, #{sortNum}, 5)
+    </insert>
+
+    <update id="updateTScoreRule" parameterType="TScoreRule">
+        update t_score_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="configCode != null">config_code = #{configCode},</if>
+            <if test="ruleName != null">rule_name = #{ruleName},</if>
+            <if test="ruleDesc != null">rule_desc = #{ruleDesc},</if>
+            <if test="defaultScore != null">default_score = #{defaultScore},</if>
+            <if test="sortNum != null">sort_num = #{sortNum},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTScoreRuleById" parameterType="Long">
+        delete from t_score_rule where id = #{id}
+    </delete>
+
+    <delete id="deleteTScoreRuleByIds" parameterType="String">
+        delete from t_score_rule where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

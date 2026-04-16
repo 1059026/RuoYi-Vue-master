@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.overflow.BaseDictMapper">
+    
+    <resultMap type="BaseDict" id="BaseDictResult">
+        <result property="id"    column="id"    />
+        <result property="dictType"    column="dict_type"    />
+        <result property="typeName"    column="type_name"    />
+        <result property="dictCode"    column="dict_code"    />
+        <result property="dictName"    column="dict_name"    />
+        <result property="sort"    column="sort"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="parentCode"    column="parent_code"    />
+        <result property="remark"    column="remark"    />
+        <result property="flagDisabled"    column="flag_disabled"    />
+        <result property="flagDel"    column="flag_del"    />
+    </resultMap>
+
+    <sql id="selectBaseDictVo">
+        select id, dict_type, type_name, dict_code, dict_name, sort, parent_id, parent_code, remark, flag_disabled, flag_del from t_base_dict
+    </sql>
+
+    <select id="selectBaseDictList" parameterType="BaseDict" resultMap="BaseDictResult">
+        <include refid="selectBaseDictVo"/>
+        <where>  
+            <if test="dictType != null  and dictType != ''"> and dict_type = #{dictType}</if>
+            <if test="typeName != null  and typeName != ''"> and type_name like concat('%', #{typeName}, '%')</if>
+            <if test="dictCode != null  and dictCode != ''"> and dict_code = #{dictCode}</if>
+            <if test="dictName != null  and dictName != ''"> and dict_name like concat('%', #{dictName}, '%')</if>
+            <if test="sort != null "> and sort = #{sort}</if>
+            <if test="parentId != null "> and parent_id = #{parentId}</if>
+            <if test="parentCode != null  and parentCode != ''"> and parent_code = #{parentCode}</if>
+            <if test="flagDisabled != null "> and flag_disabled = #{flagDisabled}</if>
+            <if test="flagDel != null "> and flag_del = #{flagDel}</if>
+        </where>
+    </select>
+    
+    <select id="selectBaseDictById" parameterType="Long" resultMap="BaseDictResult">
+        <include refid="selectBaseDictVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertBaseDict" parameterType="BaseDict" useGeneratedKeys="true" keyProperty="id">
+        insert into t_base_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dictType != null and dictType != ''">dict_type,</if>
+            <if test="typeName != null">type_name,</if>
+            <if test="dictCode != null and dictCode != ''">dict_code,</if>
+            <if test="dictName != null and dictName != ''">dict_name,</if>
+            <if test="sort != null">sort,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="parentCode != null">parent_code,</if>
+            <if test="remark != null">remark,</if>
+            <if test="flagDisabled != null">flag_disabled,</if>
+            <if test="flagDel != null">flag_del,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dictType != null and dictType != ''">#{dictType},</if>
+            <if test="typeName != null">#{typeName},</if>
+            <if test="dictCode != null and dictCode != ''">#{dictCode},</if>
+            <if test="dictName != null and dictName != ''">#{dictName},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="parentCode != null">#{parentCode},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="flagDisabled != null">#{flagDisabled},</if>
+            <if test="flagDel != null">#{flagDel},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBaseDict" parameterType="BaseDict">
+        update t_base_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dictType != null and dictType != ''">dict_type = #{dictType},</if>
+            <if test="typeName != null">type_name = #{typeName},</if>
+            <if test="dictCode != null and dictCode != ''">dict_code = #{dictCode},</if>
+            <if test="dictName != null and dictName != ''">dict_name = #{dictName},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="parentCode != null">parent_code = #{parentCode},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="flagDisabled != null">flag_disabled = #{flagDisabled},</if>
+            <if test="flagDel != null">flag_del = #{flagDel},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBaseDictById" parameterType="Long">
+        delete from t_base_dict where id = #{id}
+    </delete>
+
+    <delete id="deleteBaseDictByIds" parameterType="String">
+        delete from t_base_dict where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
